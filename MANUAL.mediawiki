@@ -1,8 +1,5 @@
 #summary Manual
 
-<wiki:toc max_depth="2" />
-
-----
 
 = 1 - INTRODUCTION =
 
