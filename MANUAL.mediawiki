@@ -29,41 +29,41 @@ FusionCatche* supports:
 
 = 2 - HARDWARE REQUIREMENTS =
 
-For running *!FusionCatcher* it is needed a computer with:
-  * 64-bit `*NIX` environment
-  * minimum 24 GB of RAM (in many cases it might work even with 16GB of RAM)
-  * 1 CPU (minimum)
-  * ~700 GB temporary disk space (needed just for temporary files)
+For running FusionCatcher it is needed a computer with:
+* 64-bit `*NIX` environment
+* minimum 24 GB of RAM (in many cases it might work even with 16GB of RAM)
+* 1 CPU (minimum)
+* ~700 GB temporary disk space (needed just for temporary files)
 
 ----
 
 = 3 - DEPENDENCIES =
 
 == 3.1 - Required dependencies ==
-  * *Linux/Unix* 64-bit (e.g. Ubuntu version 12.04 or newer)
-  * *Python* version 2.7.3 (>=2.6.0 and < 3.0 are probably fine but have not been fully tested)
-  * *`BioPython`* version 1.63 (>=1.50 is probably fine but has not been fully tested)
-  * *Bowtie* 64-bit version 1.1.1 (version 1.1.0 is fine too) http://bowtie-bio.sourceforge.net/index.shtml
-  * *SeqTK* version 1.0-r68e-dirty  http://github.com/ndaniel/seqtk
-  * organism specific  data from [http://www.ensembl.org Ensembl] database version 77 (all downloading and the necessary building process is handled automatically by the included/provided tool `fusioncatcher-build` and therefore no knowledge of Ensembl database or other databases is needed)
-  * *STAR* version 2.4.0f http://code.google.com/p/rna-star/ . Executables are available at http://github.com/alexdobin/STAR/releases
-  * *BOWTIE2* version 2.2.4 http://bowtie-bio.sourceforge.net/bowtie2/index.shtml
+* *Linux/Unix* 64-bit (e.g. Ubuntu version 12.04 or newer)
+* *Python* version 2.7.3 (>=2.6.0 and < 3.0 are probably fine but have not been fully tested)
+* *`BioPython`* version 1.63 (>=1.50 is probably fine but has not been fully tested)
+* *Bowtie* 64-bit version 1.1.1 (version 1.1.0 is fine too) http://bowtie-bio.sourceforge.net/index.shtml
+* *SeqTK* version 1.0-r68e-dirty  http://github.com/ndaniel/seqtk
+* organism specific  data from [http://www.ensembl.org Ensembl] database version 77 (all downloading and the necessary building process is handled automatically by the included/provided tool `fusioncatcher-build` and therefore no knowledge of Ensembl database or other databases is needed)
+* *STAR* version 2.4.0f http://code.google.com/p/rna-star/ . Executables are available at http://github.com/alexdobin/STAR/releases
+* *BOWTIE2* version 2.2.4 http://bowtie-bio.sourceforge.net/bowtie2/index.shtml
 
 == 3.2 - Optional dependencies ==
 
 === 3.2.1 - Strongly recommended ===
 These are expected by default to be installed but their use can be disabled by using the command line option '--skip-blat'.
-  * *BLAT* version 0.35 http://users.soe.ucsc.edu/~kent/src/ . Executables are available at http://hgdownload.cse.ucsc.edu/admin/exe/ . Please, check the license to see if it allows you to run/use it! This is needed by *!FusionCatcher* (hint: if you are a non-profit organization you should be fine).
-  * *faToTwoBit* http://users.soe.ucsc.edu/~kent/src/ . Executables are available at http://hgdownload.cse.ucsc.edu/admin/exe/ . Please, check the license to see if it allows you to run/use it! This is needed by *!FusionCatcher* and *`fusioncatcher-build`* if one plans to use BLAT as a second (optional) alternative method for finding fusion genes! (required also by option `--blat-visualization`)
+* *BLAT* version 0.35 http://users.soe.ucsc.edu/~kent/src/ . Executables are available at http://hgdownload.cse.ucsc.edu/admin/exe/ . Please, check the license to see if it allows you to run/use it! This is needed by *!FusionCatcher* (hint: if you are a non-profit organization you should be fine).
+* *faToTwoBit* http://users.soe.ucsc.edu/~kent/src/ . Executables are available at http://hgdownload.cse.ucsc.edu/admin/exe/ . Please, check the license to see if it allows you to run/use it! This is needed by *!FusionCatcher* and *`fusioncatcher-build`* if one plans to use BLAT as a second (optional) alternative method for finding fusion genes! (required also by option `--blat-visualization`)
 
 === 3.2.2 - Nice to have ===
-   * *Velvet* (de novo assembler) version 1.2.10 http://www.ebi.ac.uk/~zerbino/velvet/ . This is needed if one plans to do _de novo_ assembly of the reads which support the candidate fusion genes. (required by option `--assembly` of *!FusionCatcher*)
-   * *fastq-dump* version 2.3.5 from NCBI SRA Toolkit http://www.ncbi.nlm.nih.gov/Traces/sra/?view=software . This is needed by *!FusionCatcher* if one plans to use as input SRA files.
-   * Python library *openpyxl* version 1.5.6 http://pypi.python.org/pypi/openpyxl (other versions might work but have not been tested). It is needed by *`fusioncatcher-build`* for parsing the [http://metasystems.riken.jp/conjoing/ ConjoinG] database.
-   * Python library *xlrd* version 0.6.1 http://pypi.python.org/pypi/xlrd (other versions might work but have not been tested). It is needed by *`fusioncatcher-build`* for parsing the [http://ercsb.ewha.ac.kr/FusionGene/ ChimerDB] database.
-   * *coreutils* version 8.22  http://ftp.gnu.org/gnu/coreutils for a newer version of SORT command which allows the use of several CPUs in parallel, that is '--parallel'  command line options (other older versions might also support this!). 
-   * *pigz* version 2.3.1 http://zlib.net/pigz/ for using GZIP on several CPUs in parallel (other older versions might support this). 
-   * *SAMTools* http://www.htslib.org/
+* *Velvet* (de novo assembler) version 1.2.10 http://www.ebi.ac.uk/~zerbino/velvet/ . This is needed if one plans to do _de novo_ assembly of the reads which support the candidate fusion genes. (required by option `--assembly` of *!FusionCatcher*)
+* *fastq-dump* version 2.3.5 from NCBI SRA Toolkit http://www.ncbi.nlm.nih.gov/Traces/sra/?view=software . This is needed by *!FusionCatcher* if one plans to use as input SRA files.
+* Python library *openpyxl* version 1.5.6 http://pypi.python.org/pypi/openpyxl (other versions might work but have not been tested). It is needed by *`fusioncatcher-build`* for parsing the [http://metasystems.riken.jp/conjoing/ ConjoinG] database.
+* Python library *xlrd* version 0.6.1 http://pypi.python.org/pypi/xlrd (other versions might work but have not been tested). It is needed by *`fusioncatcher-build`* for parsing the [http://ercsb.ewha.ac.kr/FusionGene/ ChimerDB] database.
+* *coreutils* version 8.22  http://ftp.gnu.org/gnu/coreutils for a newer version of SORT command which allows the use of several CPUs in parallel, that is '--parallel'  command line options (other older versions might also support this!). 
+* *pigz* version 2.3.1 http://zlib.net/pigz/ for using GZIP on several CPUs in parallel (other older versions might support this). 
+* *SAMTools* http://www.htslib.org/
 
 == 3.3 - Genomic Databases ==
 These are used (downloaded and parsed) automatically by *!FusionCatcher*:
