@@ -3,28 +3,28 @@
 
 = 1 - INTRODUCTION =
 
-*!FusionCatcher* searchers for *somatic* novel/known *fusion genes*, *translocations* and/or *chimeras* in RNA-seq data (*paired-end* reads FASTQ files produced by Illumina next-generation sequencing platforms like Illumina Solexa/`HiSeq`/`NextSeq`/`MiSeq`) from _diseased_ samples.
+FusionCatcher searchers for *somatic* novel/known *fusion genes*, *translocations* and/or *chimeras* in RNA-seq data (*paired-end* reads FASTQ files produced by Illumina next-generation sequencing platforms like Illumina Solexa/`HiSeq`/`NextSeq`/`MiSeq`) from _diseased_ samples.
 
 The aims of *`FusionCatcher`* are:
 * very good detection rate for finding candidate *somatic fusion genes* (see [http://en.wikipedia.org/wiki/Mutation#Somatic_mutations somatic mutations]; using a matched *normal* sample is optional; several databases of known fusion genes found in healthy samples are used as a list of known false positives; biological knowledge is used, like for example gene fusion between a gene and its pseudogene is filtered out),
-  * very good RT-PCR validation rate of found candidate somatic fusion genes (this is very important for us),
-  * very easy to use (i.e. no _a priori_ knowledge of bioinformatic databases and bioinformatics is needed in order to run *`FusionCatcher`* BUT Linux/Unix knowledge is needed; it allows a very high level of control for expert users),
-  * to be as automatic as possible (i.e. the *`FusionCatcher`* will choose automatically the best parameters in order to find candidate somatic fusion genes, e.g. finding automatically the adapters, quality trimming of reads, building the exon-exon junctions automatically based on the length of the reads given as input, etc. while giving also full control to expert users) while providing the best possible detection rate for finding somatic fusion genes (with a very low rate of false positives but a very good sensitivity).
+* very good RT-PCR validation rate of found candidate somatic fusion genes (this is very important for us),
+* very easy to use (i.e. no _a priori_ knowledge of bioinformatic databases and bioinformatics is needed in order to run *`FusionCatcher`* BUT Linux/Unix knowledge is needed; it allows a very high level of control for expert users),
+* to be as automatic as possible (i.e. the *`FusionCatcher`* will choose automatically the best parameters in order to find candidate somatic fusion genes, e.g. finding automatically the adapters, quality trimming of reads, building the exon-exon junctions automatically based on the length of the reads given as input, etc. while giving also full control to expert users) while providing the best possible detection rate for finding somatic fusion genes (with a very low rate of false positives but a very good sensitivity).
 
 
-*!FusionCatcher* has been used for finding novel and known fusion genes in the following articles:
-  * S. Kangaspeska, S. Hultsch, H. Edgren, D. Nicorici, A. Murumägi, O.P. Kallioniemi, *Reanalysis of RNA-sequencing data reveals several additional fusion genes with multiple isoforms*, PLOS One, Oct. 2012. http://dx.plos.org/10.1371/journal.pone.0048745 
-  * H. Edgren, A. Murumagi, S. Kangaspeska, D. Nicorici, V. Hongisto, K. Kleivi, I.H. Rye, S. Nyberg, M. Wolf, A.L. Borresen-Dale, O.P. Kallioniemi, *Identification of fusion genes in breast cancer by paired-end RNA-sequencing*, Genome Biology, Vol. 12, Jan. 2011. http://genomebiology.com/2011/12/1/R6 
-  * JN. Honeyman, EP. Simon, N. Robine, R. Chiaroni-Clarke, DG. Darcy, I. Isabel, P. Lim, CE. Gleason, JM. Murphy, BR. Rosenberg, L. Teegan, CN. Takacs, S. Botero, R. Belote, S. Germer, A-K. Emde, V. Vacic, U. Bhanot, MP. !LaQuaglia, and S.M. Simon, *Detection of a Recurrent DNAJB1-PRKACA Chimeric Transcript in Fibrolamellar Hepatocellular Carcinoma*, Science 343 (6174), Feb. 2014, pp. 1010-1014, DOI:10.1126/science.1249484, http://www.sciencemag.org/content/343/6174/1010.abstract
-  * T. Pietsch, I. Wohlers, T. Goschzik, V. Dreschmann, D. Denkhaus, E. Dorner, S. Rahmann, L. Klein-Hitpass, *Supratentorial ependymomas of childhood carry C11orf95–RELA fusions leading to pathological activation of the NF-kB signaling pathway*, Acta Neuropathologica 127(4), Apr. 2014, pp. 609-611. DOI:10.1007/s00401-014-1264-4, http://link.springer.com/article/10.1007%2Fs00401-014-1264-4
-  * M. Jimbo, K.E. Knudsen, J.R. Brody, *Fusing Transcriptomics to Progressive Prostate Cancer*, The American Journal of Pathology, 2014, http://dx.doi.org/10.1016/j.ajpath.2014.08.001
-  * Y.P. Yu, Y. Ding, Z. Chen, S. Liu, A. Michalopoulos, R. Chen, Z. Gulzar, B. Yang, K.M. Cieply, A. Luvison, B.G. Ren, J.D. Brooks, D. Jarrard, J.B. Nelson. G.K. Michalopoulos, G.C. Tseng, J.H. Luo, *Novel fusion transcripts associate with progressive prostate cancer*,  The American Journal of Pathology, 2014, http://dx.doi.org/10.1016/j.ajpath.2014.06.025
-  * Tobias Meissner, Kathleen M. Fisch, Louis Gioia, *!OncoRep: An n-of-1 reporting tool to support genome-guided treatment for breast cancer patients using RNA-sequencing*, bioRxiv, Sept. 2014, http://dx.doi.org/10.1101/008748
+FusionCatcher has been used for finding novel and known fusion genes in the following articles:
+* S. Kangaspeska, S. Hultsch, H. Edgren, D. Nicorici, A. Murumägi, O.P. Kallioniemi, *Reanalysis of RNA-sequencing data reveals several additional fusion genes with multiple isoforms*, PLOS One, Oct. 2012. http://dx.plos.org/10.1371/journal.pone.0048745 
+* H. Edgren, A. Murumagi, S. Kangaspeska, D. Nicorici, V. Hongisto, K. Kleivi, I.H. Rye, S. Nyberg, M. Wolf, A.L. Borresen-Dale, O.P. Kallioniemi, *Identification of fusion genes in breast cancer by paired-end RNA-sequencing*, Genome Biology, Vol. 12, Jan. 2011. http://genomebiology.com/2011/12/1/R6 
+* JN. Honeyman, EP. Simon, N. Robine, R. Chiaroni-Clarke, DG. Darcy, I. Isabel, P. Lim, CE. Gleason, JM. Murphy, BR. Rosenberg, L. Teegan, CN. Takacs, S. Botero, R. Belote, S. Germer, A-K. Emde, V. Vacic, U. Bhanot, MP. !LaQuaglia, and S.M. Simon, *Detection of a Recurrent DNAJB1-PRKACA Chimeric Transcript in Fibrolamellar Hepatocellular Carcinoma*, Science 343 (6174), Feb. 2014, pp. 1010-1014, DOI:10.1126/science.1249484, http://www.sciencemag.org/content/343/6174/1010.abstract
+* T. Pietsch, I. Wohlers, T. Goschzik, V. Dreschmann, D. Denkhaus, E. Dorner, S. Rahmann, L. Klein-Hitpass, *Supratentorial ependymomas of childhood carry C11orf95–RELA fusions leading to pathological activation of the NF-kB signaling pathway*, Acta Neuropathologica 127(4), Apr. 2014, pp. 609-611. DOI:10.1007/s00401-014-1264-4, http://link.springer.com/article/10.1007%2Fs00401-014-1264-4
+* M. Jimbo, K.E. Knudsen, J.R. Brody, *Fusing Transcriptomics to Progressive Prostate Cancer*, The American Journal of Pathology, 2014, http://dx.doi.org/10.1016/j.ajpath.2014.08.001
+* Y.P. Yu, Y. Ding, Z. Chen, S. Liu, A. Michalopoulos, R. Chen, Z. Gulzar, B. Yang, K.M. Cieply, A. Luvison, B.G. Ren, J.D. Brooks, D. Jarrard, J.B. Nelson. G.K. Michalopoulos, G.C. Tseng, J.H. Luo, *Novel fusion transcripts associate with progressive prostate cancer*,  The American Journal of Pathology, 2014, http://dx.doi.org/10.1016/j.ajpath.2014.06.025
+* Tobias Meissner, Kathleen M. Fisch, Louis Gioia, *!OncoRep: An n-of-1 reporting tool to support genome-guided treatment for breast cancer patients using RNA-sequencing*, bioRxiv, Sept. 2014, http://dx.doi.org/10.1101/008748
 
-*!FusionCatcher* supports:
-  * as input FASTQ and/or SRA file types,
-  * four different methods (using Bowtie aligner and optionally BLAT, STAR, BOWTIE2 aligners) for finding new fusion genes,
-  * several eukaryotic organisms (which are in [http://www.ensembl.org/index.html Ensembl database]), like for example, human, rat, mouse, dog, etc.
+FusionCatche* supports:
+* as input FASTQ and/or SRA file types,
+* four different methods (using Bowtie aligner and optionally BLAT, STAR, BOWTIE2 aligners) for finding new fusion genes,
+* several eukaryotic organisms (which are in [http://www.ensembl.org/index.html Ensembl database]), like for example, human, rat, mouse, dog, etc.
 ----
 
 = 2 - HARDWARE REQUIREMENTS =
