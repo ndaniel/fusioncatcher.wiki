@@ -1,0 +1,1 @@
+Up to date manual of FusionCatcher can be found [here](https://github.com/ndaniel/fusioncatcher/blob/master/doc/MANUAL.md).
