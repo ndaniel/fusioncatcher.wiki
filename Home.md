@@ -44,7 +44,7 @@ The aims of FusionCatcher are:
 
 Manual
 ------
-A detailed manual is available [here](../doc/MANUAL.md).
+A detailed manual is available [here](https://github.com/ndaniel/fusioncatcher/blob/master/doc/MANUAL.md).
 
 
 Forum
@@ -54,7 +54,7 @@ A forum for FusionCatcher is available at [Google Groups](http://groups.google.c
 
 Release history
 ---------------
-A complete release history can be found [here](NEWS).
+A complete release history can be found [here](https://github.com/ndaniel/fusioncatcher/blob/master/NEWS).
 
 
 Citing
