@@ -44,7 +44,7 @@ The aims of FusionCatcher are:
 
 Manual
 ------
-A detailed manual is available [here](https://github.com/ndaniel/fusioncatcher/blob/master/doc/MANUAL.md).
+A detailed manual is available [here](https://github.com/ndaniel/fusioncatcher/blob/master/doc/manual.md).
 
 
 Forum
